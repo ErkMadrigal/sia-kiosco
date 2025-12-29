@@ -2,22 +2,39 @@
   <ion-page>
     <ion-header>
       <ion-toolbar>
-        <ion-title>Tab 3</ion-title>
+        <ion-title>Configuración</ion-title>
       </ion-toolbar>
     </ion-header>
-    <ion-content :fullscreen="true">
-      <ion-header collapse="condense">
-        <ion-toolbar>
-          <ion-title size="large">Tab 3</ion-title>
-        </ion-toolbar>
-      </ion-header>
 
-      <ExploreContainer name="Tab 3 page" />
+    <ion-content class="ion-padding">
+      <ion-button
+        expand="block"
+        color="danger"
+        @click="logout"
+      >
+        Cerrar sesión
+      </ion-button>
     </ion-content>
   </ion-page>
 </template>
 
-<script setup lang="ts">
-import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent } from '@ionic/vue';
-import ExploreContainer from '@/components/ExploreContainer.vue';
+<script setup>
+import { useRouter } from "vue-router";
+import { clearSession } from "@/services/auth";
+
+import {
+  IonPage,
+  IonHeader,
+  IonToolbar,
+  IonTitle,
+  IonContent,
+  IonButton
+} from "@ionic/vue";
+
+const router = useRouter();
+
+function logout() {
+  clearSession();                 // ❌ borra token + user_id
+  router.replace("/login");       // 👉 regresa a login
+}
 </script>

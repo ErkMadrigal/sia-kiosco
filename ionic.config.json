@@ -3,5 +3,8 @@
   "integrations": {
     "capacitor": {}
   },
+   "proxies": [
+    { "path": "/api", "proxyUrl": "https://arma2.com.mx/SIA/API" }
+  ],
   "type": "vue-vite"
 }

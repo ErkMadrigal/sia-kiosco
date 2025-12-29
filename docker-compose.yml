@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    container_name: ionic_node22
+    working_dir: /app
+    ports:
+      - "8100:8100"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    stdin_open: true
+    tty: true
